@@ -1,0 +1,40 @@
+<html>
+    <head>
+        <title>My Planet</title>
+        <style>
+            body{
+                font-family: Arial;
+                background: rebeccapurple;
+                padding: 30px;
+                text-align: center;
+            }
+            h1{
+                color: red;
+            }
+            p{
+                color:aquamarine;
+            }
+
+        </style>
+    </head>
+    <body>
+        <h1>My Planet Card</h1>
+        <P>Use Javascript class to create planet cards</P>
+        <button onclick="showplanet()">Show Planet Card</button>
+        <div class="card">
+            <div id="card1">   </div>
+            <div id="card2">   </div>
+            <div id="card3">   </div>   
+        </div>
+
+        <script>
+            class Planet{
+                constructor(name,fact)
+                {
+                    this.name = name;
+                    this.fact = fact;
+                }
+            }
+        </script>
+    </body>
+</html>
