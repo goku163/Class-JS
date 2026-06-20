@@ -15,13 +15,51 @@
                 color:aquamarine;
             }
 
+            .cards {
+                display: flex;
+                justify-content: center;
+                gap: 20px;
+                margin-top: 25px;
+            }
+
+            .card {
+                background: white;
+                border: 3px solid red;
+                border-radius: 12px;
+                padding: 20px;
+                width: 200px;
+            }
+
+            .planet-name {
+                font-size: 22px;
+                font-weight: bold;
+                color: black;
+            }
+
+            .planet-fact {
+                color: grey;
+                margin-top: 10px;
+                font-size: 14px;
+            }
+
+            buttonm {
+                background: red;
+                color: white;
+                border: none;
+                padding: 12px 28px;
+                border-radius: 8px;
+                cursor: pointer;
+                font-size: 16px;
+                margin-top: 10px;
+            }
+
         </style>
     </head>
     <body>
         <h1>My Planet Card</h1>
         <P>Use Javascript class to create planet cards</P>
-        <button onclick="showplanet()">Show Planet Card</button>
-        <div class="card">
+        <button onclick="showPlanet()">Show Planet Card</button>
+        <div class="cards">
             <div id="card1">   </div>
             <div id="card2">   </div>
             <div id="card3">   </div>   
@@ -34,7 +72,34 @@
                     this.name = name;
                     this.fact = fact;
                 }
+                describe()
+                {
+                    return this.name + " : " + this.fact
+                }
             }
-        </script>
+            function showPlanet()
+            {
+
+                let p1 = new Planet("Earth" , "The only Planet with life")
+                let p2 = new Planet("Mars" , "known as red Planet ")
+                let p3 = new Planet("Saturn" , "Has ring made of ice")
+
+                document.getElementById("card1").innerHTML=
+                "<div class= 'card'><div class='Planet-name'>" + p1.name + "</div>" +
+                "<div class= 'planet-fact'>" + p1.describe() +"</div></div>"
+
+                document.getElementById("card2").innerHTML =
+                "<div class= 'card'><div class='Planet-name'>" + p2.name + "</div>" +
+                "<div class= 'planet-fact'>" + p2.describe() + "</div></div>"
+
+                document.getElementById("card3").innerHTML =
+                "<div class= 'card'><div class='Planet-name'>" + p3.name + "</div>" +
+                "<div class= 'planet-fact'>" + p3.describe() + "</div></div>"
+            }
+
+
+
+
+        </script>    
     </body>
 </html>
